@@ -178,7 +178,7 @@ if(sky.width!==w*2||sky.height!==h*2){sky.width=w*2;sky.height=h*2}
 ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,w,h)
 let neb=ctx.createRadialGradient(w*.5,h*.48,1,w*.5,h*.48,w*.56);neb.addColorStop(0,'#5a3da766');neb.addColorStop(1,'#090d28');ctx.fillStyle=neb;ctx.fillRect(0,0,w,h)
 for(let j=0;j<210;j++){ctx.fillStyle=j%4?'#94beff88':'#fff';ctx.fillRect((j*191+t*.004*(1+j%3))%w,j*j*71%h,1+j%2,1+j%2)}
-ctx.strokeStyle='#83caff44';for(const r of [.32,.39]){ctx.beginPath();ctx.ellipse(w/2,h*.49,w*r,h*r,0,0,T);ctx.stroke()}
+ctx.strokeStyle='#83caff44';for(const r of [.32,.39]){ctx.beginPath();ctx.ellipse(w/2,h*.49,w*r,h*r,0,0,2*Math.PI);ctx.stroke()}
 for(let [i,[a,b]] of links.entries()){
 let [x,y]=positions[a],[u,v]=positions[b]
 ctx.setLineDash([4,5]);ctx.lineDashOffset=-t/90;line(ctx,[[x*w/100,y*h/100],[u*w/100,v*h/100]],route===i?'#62ffe6':colors[a]+'55',route===i?3:1);ctx.setLineDash([])
