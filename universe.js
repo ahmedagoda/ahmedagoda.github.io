@@ -127,7 +127,7 @@ if(role===1||role===3)groups.unshift(groups.splice(1,1)[0])
 if(role===2||role===0)groups.unshift(groups.splice(2,1)[0])
 const desc=d.querySelector('p')
 desc.innerHTML='<strong>'+L('Business question','سؤال المشروع')+'</strong><br>'+questions[i]
-info.innerHTML='<video playsinline controls preload=metadata poster="'+data[i][0]+'.webp" src="scene'+i+'.mp4"></video><small>'+L('Animated walkthrough · Illustrations, not live production output','شرح مرسوم للتوضيح وليس تسجيل تشغيل فعلي')+'</small><div class=tools><button id=again>'+L('Replay','إعادة العرض')+'</button></div><h4>'+([0,1,3,5,6].includes(i)?L('Team implementation','تنفيذ الفريق'):L('My contribution','مساهمتي'))+'</h4><p>'+data[i][3]+'</p><h4>'+L('System architecture','مراحل النظام')+'</h4><div class=flow>'+flow+'</div><div class=labcols>'+groups.join('')+'</div>'
+info.innerHTML='<video playsinline controls preload=metadata poster="'+data[i][0]+'.webp" src="scene'+i+'.mp4?v=14"></video><small>'+L('Animated walkthrough · Illustrations, not live production output','شرح مرسوم للتوضيح وليس تسجيل تشغيل فعلي')+'</small><div class=tools><button id=again>'+L('Replay','إعادة العرض')+'</button></div><h4>'+([0,1,3,5,6].includes(i)?L('Team implementation','تنفيذ الفريق'):L('My contribution','مساهمتي'))+'</h4><p>'+data[i][3]+'</p><h4>'+L('System architecture','مراحل النظام')+'</h4><div class=flow>'+flow+'</div><div class=labcols>'+groups.join('')+'</div>'
 let video=info.querySelector('video')
 const speaker=document.createElement('canvas');speaker.width=speaker.height=180;speaker.className='speakerAA';info.querySelector('.tools').prepend(speaker)
 const talking={c:speaker,ctx:speaker.getContext('2d'),pitch:-.16,yaw:.12}
@@ -145,12 +145,14 @@ if(i!==6&&!data[i][4])d.querySelector('.actions').insertAdjacentHTML('beforeend'
 d.scrollTop=0
 }
 })
-const positions=[[18,23],[50,15],[82,23],[82,73],[50,81],[18,73],[50,48]]
+const positions=[[50,12],[82,26],[83,58],[67,84],[33,84],[17,58],[18,26]]
 add('galaxy','<div class=tag>01 / Orbit</div><h2>'+titles.galaxy+'</h2><p>'+L('Choose a world. Each route connects two projects through a shared technique.','اختار كوكب. كل مسار بيربط مشروعين بأسلوب مشترك.')+'</p><div id=galmap><canvas></canvas></div><div id=routes class=tools></div>')
 const gal=e('galmap'),sky=gal.querySelector('canvas'),ctx=sky.getContext('2d')
 let flight=null,origin=[50,48],inSky=false,prev=0
 new IntersectionObserver(([a])=>inSky=a.isIntersecting).observe(gal)
 const craft=document.createElement('canvas');craft.width=craft.height=150
+craft.style.cssText='position:absolute;pointer-events:none;z-index:4;width:clamp(86px,12vw,132px);height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 0 14px #70ffea99)'
+gal.append(craft)
 const pilot={c:craft,ctx:craft.getContext('2d'),yaw:.15,pitch:-.1,seated:true}
 function screenJump(i){
 if(!stopped)document.body.animate([{opacity:.5,filter:'blur(4px)'},{opacity:1,filter:'none'}],{duration:460})
@@ -165,7 +167,7 @@ flight={i,t:performance.now()};tone(400)
 setTimeout(()=>{origin=[50,48];flight=null;if(inSky&&!d.open&&!e('panel').open){gal.style.transformOrigin=x+'% '+y+'%';gal.animate([{transform:'scale(1)'},{transform:'scale(1.13)',opacity:.35},{transform:'scale(1)'}],450);screenJump(i);award('orbit',L('Orbital pilot','قائد المركبة'))}},880)}
 gal.append(b)
 })
-const links=[[0,4,'SQL'],[0,1,L('APIs','واجهات البيانات')],[0,2,'BI'],[1,5,'Python'],[2,3,L('Aggregation','تجميع')]]
+const links=[[1,6,'Dashboards'],[0,4,'SQL'],[0,1,L('APIs','واجهات البيانات')],[0,2,'BI'],[1,5,'Python'],[2,3,L('Aggregation','تجميع')]]
 let route=-1
 links.forEach(([a,b,n],i)=>{let btn=document.createElement('button');btn.textContent=n;btn.onclick=()=>{route=route===i?-1:i;prev=0;all('#routes button').forEach((x,k)=>x.setAttribute('aria-pressed',route===k));all('#galmap button').forEach((x,k)=>x.style.opacity=route===-1||[a,b].includes(k)?1:.36)};e('routes').append(btn)})
 function orbit(t){
@@ -176,6 +178,7 @@ if(sky.width!==w*2||sky.height!==h*2){sky.width=w*2;sky.height=h*2}
 ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,w,h)
 let neb=ctx.createRadialGradient(w*.5,h*.48,1,w*.5,h*.48,w*.56);neb.addColorStop(0,'#5a3da766');neb.addColorStop(1,'#090d28');ctx.fillStyle=neb;ctx.fillRect(0,0,w,h)
 for(let j=0;j<210;j++){ctx.fillStyle=j%4?'#94beff88':'#fff';ctx.fillRect((j*191+t*.004*(1+j%3))%w,j*j*71%h,1+j%2,1+j%2)}
+ctx.strokeStyle='#83caff44';for(const r of [.32,.39]){ctx.beginPath();ctx.ellipse(w/2,h*.49,w*r,h*r,0,0,T);ctx.stroke()}
 for(let [i,[a,b]] of links.entries()){
 let [x,y]=positions[a],[u,v]=positions[b]
 ctx.setLineDash([4,5]);ctx.lineDashOffset=-t/90;line(ctx,[[x*w/100,y*h/100],[u*w/100,v*h/100]],route===i?'#62ffe6':colors[a]+'55',route===i?3:1);ctx.setLineDash([])
@@ -183,8 +186,10 @@ ctx.setLineDash([4,5]);ctx.lineDashOffset=-t/90;line(ctx,[[x*w/100,y*h/100],[u*w
 let p=flight?Math.min(1,(t-flight.t)/820):0,target=flight?positions[flight.i]:origin
 p=p*p*(3-2*p)
 let x=(origin[0]*(1-p)+target[0]*p)*w/100,y=(origin[1]*(1-p)+target[1]*p)*h/100-32*sin(p*Math.PI)+4*sin(t*.002)
-drawAhmed(false,pilot);ctx.drawImage(craft,x-36,y-38,72,72)
-ctx.fillStyle='#9b99ff';ctx.beginPath();ctx.ellipse(x,y+5,32,9,0,0,T);ctx.fill();ctx.fillStyle='#57edd2';ctx.fillRect(x-22,y+6,44,3)
+
+
+drawAhmed(false,pilot);craft.style.left=x+'px';craft.style.top=y+'px'
+
 }
 requestAnimationFrame(orbit);addEventListener('resize',()=>prev=0)
 const quiz=[
@@ -211,9 +216,9 @@ function celebrate(t){drawAhmed(false,detective);if(!stopped&&t-start<2000)reque
 })
 }
 mission(0)
-add('play','<div class=tag>02 / Ahmed · Data District</div><h2>'+titles.play+'</h2><p>'+L('Walk to a door or fast travel. Use WASD, Shift, Space and E, or the touch controls.','اتّجه لباب أو انتقل مباشرة. استخدم الأسهم وShift والمسافة وE أو أزرار اللمس.')+'</p><div class=tools id=travel></div><div id=view3 tabindex=0><canvas></canvas><div id=playstate></div><button id=entry hidden></button><div id=pad><i></i></div><div class=ctrl><button id=sprint>'+L('Run','اجري')+'</button><button id=jump>'+L('Jump','اقفز')+'</button></div></div><div class=tools id=acts></div><progress max=6></progress> <span id=percent></span>')
+add('play','<div class=tag>02 / Ahmed · Data District</div><h2>'+titles.play+'</h2><p>'+L('Walk to a door or fast travel. Use WASD, Shift, Space and E, or the touch controls.','اتّجه لباب أو انتقل مباشرة. استخدم الأسهم وShift والمسافة وE أو أزرار اللمس.')+'</p><div class=tools id=travel></div><div id=view3 tabindex=0><canvas></canvas><div id=playstate></div><button id=entry hidden></button><div id=pad><i></i></div><div class=ctrl><button id=sprint>'+L('Run','اجري')+'</button><button id=jump>'+L('Jump','اقفز')+'</button></div></div><div class=tools id=acts></div><progress max=7></progress> <span id=percent></span>')
 if(location.hash&&['#sql','#galaxy','#play','#detect'].includes(location.hash))requestAnimationFrame(()=>$(location.hash).scrollIntoView({behavior:'instant'}))
 e('projects').after(e('pipeline'));e('pipeline').after(e('sql'));e('sql').after(e('galaxy'));e('galaxy').after(e('play'));e('play').after(e('detect'))
 const gameWatch=new IntersectionObserver(([a])=>document.body.classList.toggle('inGame',a.isIntersecting),{threshold:.33});gameWatch.observe(e('view3'))
-const loadGame=new IntersectionObserver(([a])=>{if(a.isIntersecting){loadGame.disconnect();import('./district.js?v=10').then(m=>m.start({colors,names,award,screenJump}))}},{rootMargin:'450px'});loadGame.observe(e('play'))
+const loadGame=new IntersectionObserver(([a])=>{if(a.isIntersecting){loadGame.disconnect();import('./district.js?v=14').then(m=>m.start({colors,names,award,screenJump}))}},{rootMargin:'450px'});loadGame.observe(e('play'))
 })()

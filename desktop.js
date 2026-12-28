@@ -3,9 +3,9 @@ const by=id=>document.getElementById(id),curtain=by('curtain'),canvas=curtain.qu
 let launched=false,welcomed=false,pending=false
 const greeting=L("Welcome to Ahmed's portfolio!",'أهلًا بك في معرض أعمال أحمد!')
 const toast=document.createElement('div');toast.id='voiceToast';toast.setAttribute('role','status');toast.hidden=true;document.body.append(toast)
-const welcomeAudio=new Audio('welcome13.mp3');welcomeAudio.preload='auto'
+const welcomeAudio=new Audio('welcome14.mp3');welcomeAudio.preload='auto'
 function welcome(){
-if(welcomed||pending||!launched||document.hidden)return
+if(welcomed||pending||document.hidden)return
 pending=true;welcomeAudio.muted=false;welcomeAudio.volume=1
 welcomeAudio.play().then(()=>{welcomed=true;pending=false;window.aaTalking=true;greet();toast.textContent=greeting;toast.hidden=false;setTimeout(()=>toast.hidden=true,2700)}).catch(()=>{pending=false})
 }
@@ -16,11 +16,13 @@ function enter(){
 if(launched)return
 launched=true;document.documentElement.classList.remove('screening');curtain.remove()
 localStorage.aaFilm1='1';greet()
+
 welcome()
 }
-document.addEventListener('visibilitychange',welcome)
+welcome();document.addEventListener('visibilitychange',welcome)
 for(const b of [by('orb'),document.querySelector('.hello')])b.addEventListener('click',()=>{if(welcomed&&welcomeAudio.paused){welcomed=false;welcomeAudio.currentTime=0;welcome()}})
 for(let name of ['pointerup','click','keydown','touchend'])document.addEventListener(name,()=>{if(!welcomed){if(!launched)enter();else welcome()}},{capture:true,passive:true})
+
 if(document.documentElement.classList.contains('screening')){
 curtain.querySelector('button').textContent=L('Skip ↗','تخطي ↖');curtain.querySelector('button').onclick=enter
 const esc=ev=>{if(ev.key==='Escape')enter()};document.addEventListener('keydown',esc,{once:true})
@@ -122,12 +124,12 @@ const project=(i)=>{os.close();cards[i].click()}
 function tiles(el,demo=false){
 const area=row(el,'osTiles')
 data.forEach(([file,name],i)=>{let b=button(area,name,()=>{if(!demo)return project(i)
-let v=el.querySelector('video');window.stopWelcome?.();v.src='scene'+i+'.mp4';v.play().catch(()=>{});el.scrollTop=0},'osTile')
+let v=el.querySelector('video');window.stopWelcome?.();v.src='scene'+i+'.mp4?v=14';v.play().catch(()=>{});el.scrollTop=0},'osTile')
 b.innerHTML='<img loading=lazy src="'+file+'.webp" alt="">'+name})
 }
 function files(el){el.innerHTML='<h4>'+L('Projects · 7 case studies','المشاريع · ٧ دراسات حالة')+'</h4>';tiles(el)}
 function gallery(el){
-el.innerHTML='<h4>'+L('Project films','أفلام المشاريع')+'</h4><video controls playsinline preload=none poster="01-StockPulse.webp" src="scene0.mp4"></video>'
+el.innerHTML='<h4>'+L('Project films','أفلام المشاريع')+'</h4><video controls playsinline preload=none poster="01-StockPulse.webp" src="scene0.mp4?v=14"></video>'
 el.querySelector('video').addEventListener('play',()=>window.stopWelcome?.());const bar=row(el);link(bar,L('Event posts & photos ↗','صور ومنشورات الفعاليات ↗'),'https://www.linkedin.com/in/ahmed-ayman-g/recent-activity/all/')
 button(bar,L('My journey','رحلتي'),()=>{os.close();location.hash='experience'})
 button(bar,L('Photo studio','استوديو الصور'),()=>openApp('selfie'))
