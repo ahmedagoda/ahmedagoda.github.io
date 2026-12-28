@@ -1,1 +1,217 @@
-(()=>{const e=e=>document.getElementById(e),t=e("curtain"),n=t.querySelector("canvas"),o=n.getContext("2d");let l=!1,a=!1,i=!1;const r=L("Welcome to Ahmed's portfolio!","أهلًا بك في معرض أعمال أحمد!"),c=document.createElement("div");function s(){if(a||i||!l||document.hidden||!window.speechSynthesis)return;i=!0;let e=new SpeechSynthesisUtterance(r);e.lang=L("en-US","ar-EG"),e.rate=.97,e.pitch=1;let t=speechSynthesis.getVoices().filter(t=>t.lang.startsWith(e.lang.slice(0,2)));e.voice=t.find(e=>/Daniel|David|Guy|Ryan|Omar|Male\b/i.test(e.name))||t.find(e=>e.localService)||t[0]||null,e.onstart=()=>{a=!0,i=!1,window.aaTalking=!0,greet()},e.onend=e.onerror=()=>{i=!1,window.aaTalking=!1},speechSynthesis.speak(e),setTimeout(()=>{a||(i=!1)},1400)}function d(){l||(l=!0,document.documentElement.classList.remove("screening"),t.remove(),localStorage.aaFilm1="1",greet(),c.textContent=r,c.hidden=!1,setTimeout(()=>c.hidden=!0,2600),s())}c.id="voiceToast",c.setAttribute("role","status"),c.hidden=!0,document.body.append(c),document.addEventListener("visibilitychange",s);for(let e of["click","keydown","touchend"])document.addEventListener(e,()=>{a||!l||window.speechSynthesis?.speaking||(i=!1,s())},{capture:!0,passive:!0});if(window.speechSynthesis&&speechSynthesis.getVoices(),document.documentElement.classList.contains("screening")){t.querySelector("button").textContent=L("Skip ↗","تخطي ↖"),t.querySelector("button").onclick=d;const e=e=>{"Escape"===e.key&&d()};document.addEventListener("keydown",e,{once:!0});let a=93;const i=()=>(a=16807*a%2147483647)/2147483647,r=[];for(const[e,t,n,o]of[[-1,.45],[-.52,-.53],[-.05,.45],[.42,-.53]].map(([e,t],n)=>[e,t,e+.475,n%2?.45:-.53]).concat([[-.8,.08],[.155,.08]].map(([e,t])=>[e,t,e+.55,t])))for(let l=0;l<48;l++){let a=l/48;r.push([e+(n-e)*a,t+(o-t)*a,i(),i(),i(),i()])}const c=document.createElement("canvas");c.width=c.height=500;const s={c:c,ctx:c.getContext("2d"),yaw:.13,pitch:-.19,seated:!0,playing:!0,action:"wave"};let h;const m=e=>Math.min(1,Math.max(0,e));requestAnimationFrame(function e(t){if(l)return;h??=t;let a=(t-h)/1e3;if(a>=3)return d();let i=innerWidth,p=innerHeight,f=Math.min(devicePixelRatio,1.5),u=Math.min(.33*i,.48*p);n.width===Math.floor(i*f)&&n.height===Math.floor(p*f)||(n.width=i*f,n.height=p*f),o.setTransform(f,0,0,f,i*f/2,p*f*.46);let b=o.createRadialGradient(0,0,1,0,0,.8*i);b.addColorStop(0,"#112e51"),b.addColorStop(1,"#040817"),o.fillStyle=b,o.fillRect(-i,-p,2*i,2*p);const L=1+22*m((a-1.17)/.72)**3;o.textAlign="center";for(let[e,t,n,l,c,s]of r){let r=(1-m((a-.32*c)/.77))**3,d=((n-.5)*i*r+e*u*(1-r))*L,h=((l-.5)*p*r+t*u*(1-r))*L;o.globalAlpha=(.35+.65*s)*(1-m((a-1.4)/.52)),o.fillStyle=s>.55?"#79fbda":s>.1?"#60dfff":"#cdc6ff",o.font="bold "+Math.min(80,Math.round((10+.035*u)*L))+"px monospace",o.fillText(String(Math.floor(10*s)),d,h)}for(let e=0;e<96;e++){let t=2.4*e,n=((63*e+60*a)%530+34)*(1+2*m((a-1.1)/.89)),l=cos(t),i=sin(t);o.globalAlpha=.45,line(o,[[n*l,n*i],[(n+1+35*sin(Math.PI*m((a-1.16)/.86)))*l,(n+1+35*sin(Math.PI*m((a-1.16)/.86)))*i]],"#63c9ed",1.4)}let y=m((a-1.55)/.42);if(o.globalAlpha=y,y){drawAhmed(!1,s);let e=Math.min(.68*i,.51*p)*(1-.5*(1-y));o.drawImage(c,-e/2,.58*-e,e,e)}o.globalAlpha=m((a-1.7)/.35),o.fillStyle="#e7ffff",o.font="bold "+Math.min(44,.057*i)+"px Space,Arial",o.fillText("Turning Data Into Decisions.",0,Math.min(.31*p,.37*i),.92*i),o.globalAlpha=1,o.fillStyle="#53f8d6",o.fillRect(-i/2,.54*p-4,i*a/3,4),requestAnimationFrame(e)})}else d();const h=document.createElement("dialog");h.id="deskOS",h.setAttribute("aria-label","Ahmed OS"),h.innerHTML="<div id=osBar><strong>◈ Ahmed OS</strong><time></time><button class=osBtn id=homeOS>"+L("Desktop","سطح المكتب")+"</button><button id=exitOS class=osBtn>"+L("Exit","خروج")+' ×</button></div><div id=desktop><div id=osMark><svg viewBox="0 0 210 115" fill="none" stroke="#62efdb" stroke-width="11"><path d="M9 105 55 12 102 105M31 67h49M87 75l31-63 46 93M100 67h46"/></svg><span>AHMED AYMAN · DATA LAB</span></div><div id=dock></div></div><div id=shelf></div>',document.body.append(h);const m=e("desktop"),p=new Map,f=[["files",L("File Explorer","المشاريع"),"#1761b8","M2 6h7l3 3h10v12H2z M2 11h20",function(e){e.innerHTML="<h4>"+L("Projects · 6 case studies","المشاريع · ٦ دراسات حالة")+"</h4>",E(e)}],["terminal",L("Terminal","الطرفية"),"#156065","M3 4h18v16H3z M7 9l3 3-3 3m6 0h4",function(e){let t=v(e,"shell");t.innerHTML='<pre></pre><form><span>ahmed:~$</span><input aria-label="Command" autocomplete=off spellcheck=false maxlength=100><button type=submit>↵</button></form>';const n=t.querySelector("pre"),o=t.querySelector("input"),l="help · whoami · ls · project 1–6 · clear\nopen "+f.map(e=>e[0]).join(" | ");n.textContent="Ahmed OS / "+L("Portfolio commands","أوامر الموقع")+"\n"+l+"\n",t.querySelector("form").onsubmit=t=>{t.preventDefault();let a=o.value.trim().toLowerCase();o.value="",n.textContent+="$ "+a+"\n","clear"===a?n.textContent="":"help"===a?n.textContent+=l+"\n":"ls"===a?n.textContent+=data.map((e,t)=>t+1+" · "+e[1]).join("\n")+"\n":"whoami"===a?n.textContent+="Ahmed Ayman · Data Analyst & Engineer · Cairo\n":/^project [1-6]$/.test(a)?k(+a.slice(-1)-1):a.startsWith("open ")&&f.some(e=>e[0]===a.slice(5))?x(a.slice(5)):n.textContent+=L("Unknown command. Type help.","أمر غير معروف. اكتب help")+"\n",n.textContent=n.textContent.slice(-3500),e.scrollTop=e.scrollHeight},o.focus()}],["analytics",L("Analytics","التحليلات"),"#8156cd","M4 4v16h17M8 15v-5m5 5V6m5 9v-3",function(e){e.innerHTML="<h4>"+L("Orders · sample dashboard","الطلبات · لوحة تجريبية")+"</h4><p>"+L("Same 144 demo orders as the SQL playground. Select a bar to drill down.","نفس الطلبات الـ١٤٤ التجريبية في محرر SQL. اضغط على عمود للتفاصيل.")+"</p>";const t=v(e),n=v(e,"osTile"),o=v(e,"osBars"),l=["country","product","month"],a=e=>{let n=document.createElement("select");return e.forEach((e,t)=>n.add(new Option(e,t))),n.onchange=d,t.append(n),n},i=a([L("Country","الدولة"),L("Product","المنتج"),L("Month","الشهر")]),r=a([L("Sales","المبيعات"),L("Units","الكمية")]);let c=null;y(t,L("Reset","استعادة"),()=>{c=null,d()});const s=Array.from({length:144},(e,t)=>({country:["Egypt","Jordan","UAE","Kenya","Morocco","Ghana"][t%6],product:["Monitor","Mouse","Laptop","Keyboard"][Math.floor(t/6)%4],month:"2025-"+String(Math.floor(t/12)+1).padStart(2,"0"),sales:100+(71*t+t*t*17)%2300,units:1+17*t%11}));function d(){const e=l[+i.value],t=+r.value?"units":"sales",a=new Map;let h=s.filter(e=>!c||e[c[0]]===c[1]);for(let n of h)a.set(n[e],(a.get(n[e])||0)+n[t]);const m=e=>("sales"===t?"$":"")+e.toLocaleString();n.textContent=(c?c[1]+" · ":"")+h.length+L(" orders · "," طلب · ")+m(h.reduce((e,n)=>e+n[t],0)),o.replaceChildren();for(let[t,n]of a){y(o,"",()=>{c=[e,t],i.value=(+i.value+1)%3,d()},"").innerHTML="<span>"+t+'</span><i style="width:'+100*n/Math.max(...a.values())+'%"></i><b>'+m(n)+"</b>"}}d()}],["resume",L("Resume","السيرة الذاتية"),"#385add","M5 2h10l4 5v15H5zM9 8h3M9 12h6M9 16h5",function(e){for(let t of["Analyst","Engineer"]){let n="Ahmed-Ayman-Data-"+t+".pdf",o=v(e,"osTile");o.innerHTML="<h4>"+L("Data "+t,"Analyst"===t?"محلل بيانات":"مهندس بيانات")+"</h4>";let l=v(o);g(l,L("Read PDF ↗","فتح PDF ↗"),n),g(l,L("Download","تحميل"),n).download=n}}],["gallery",L("Gallery","المعرض"),"#b43e7a","M3 3h18v18H3zM3 17l6-5 4 3 4-6 4 6M8 8h1",function(e){e.innerHTML="<h4>"+L("Project films","أفلام المشاريع")+'</h4><video controls playsinline preload=none poster="01-StockPulse.webp" src="scene0.mp4"></video>';const t=v(e);g(t,L("Event posts & photos ↗","صور ومنشورات الفعاليات ↗"),"https://www.linkedin.com/in/ahmed-ayman-g/recent-activity/all/"),y(t,L("My journey","رحلتي"),()=>{h.close(),location.hash="experience"}),y(t,L("Photo studio","استوديو الصور"),()=>x("selfie")),E(e,!0)}],["certs",L("Certificates","الشهادات"),"#bc7422","M12 3a6 6 0 1 1 0 12 6 6 0 1 1 0-12M8 14l-2 7 6-3 6 3-2-7",function(e){const t=$("#cert");e.innerHTML="<h3>"+t.querySelector("h3").textContent+"</h3>",t.querySelectorAll("p").forEach(t=>e.append(t.cloneNode(!0))),g(e,L("LinkedIn credentials ↗","شهاداتي على لينكدإن ↗"),t.querySelector("a").href)}],["mail",L("Mail","البريد"),"#1271a8","M2 5h20v15H2zM2 6l10 8L22 6",function(e){const t="ahmedagoda10711@gmail.com";e.innerHTML="<h4 dir=ltr>"+t+"</h4><p>"+L("Prepare an email, then review and send it in your mail app.","جهز الرسالة ثم راجعها وأرسلها من تطبيق البريد.")+"</p><label>"+L("Subject","العنوان")+"<input maxlength=130></label><label>"+L("Message","الرسالة")+"<textarea rows=5 maxlength=1300></textarea></label>";const n=v(e);y(n,L("Open email draft","فتح المسودة"),()=>location.href="mailto:"+t+"?subject="+encodeURIComponent(e.querySelector("input").value)+"&body="+encodeURIComponent(e.querySelector("textarea").value)),g(n,"LinkedIn ↗","https://www.linkedin.com/in/ahmed-ayman-g/")}],["selfie",L("Selfie","سيلفي"),"#087d74","M2 7h5l2-3h6l2 3h5v14H2zM12 10a4 4 0 1 1 0 8 4 4 0 1 1 0-8",function(e){const t=document.createElement("canvas");t.width=1200,t.height=800,t.className="osPhoto";const n=t.getContext("2d"),o=v(e),l=[["Nova",["#cb885c","#9d5a3b","#f3b789"],["#7958e5","#46368c","#b2a5fa"],["#402341","#23192d","#6d4766"]],["Jade",["#93563b","#673221","#c88764"],["#0bbaa7","#047665","#51e8d1"],["#241e2e","#181522","#413149"]],["Sol",["#fac7ab","#dc9573","#ffdfc6"],["#e57c35","#96451e","#ffb95a"],["#915331","#5b311c","#ce8a4d"]],["Sky",["#e7aa88","#b87d5a","#f8cbb4"],["#258bea","#1357a9","#78beff"],["#254470","#152746","#4e76a9"]]];let a=0,i="";e.append(t);const r=document.createElement("input");r.placeholder=L("Your name (optional)","اسمك (اختياري)"),r.ariaLabel=r.placeholder,r.maxLength=24,r.oninput=()=>{i=r.value,s()},e.append(r);y(v(e),L("Save selfie ↓","حفظ الصورة ↓"),()=>{let e=document.createElement("a");e.download="Ahmed-and-friends.png",t.toBlob(t=>{t&&(e.href=URL.createObjectURL(t),document.body.append(e),e.click(),e.remove(),setTimeout(()=>URL.revokeObjectURL(e.href),6e4))})});const c=l.map(([e],t)=>y(o,e,()=>{a=t,s()}));function s(){c.forEach((e,t)=>e.classList.toggle("active",t===a));const[,e,t,o]=l[a];let r=n.createLinearGradient(0,0,1160,780);r.addColorStop(0,"#06152e"),r.addColorStop(.5,"#252459"),r.addColorStop(1,"#114861"),n.fillStyle=r,n.fillRect(0,0,1200,800);for(let e=0;e<180;e++)n.fillStyle="#8fe9ff88",n.fillRect(79*e%1200,e*e*41%800,3,3);for(let e=0;e<30;e++){let t=90+150*Math.abs(sin(13*e));n.fillStyle="#091933",n.fillRect(40*e,730-t,39,t),n.fillStyle="#4d88ae";for(let o=0;o<5;o++)n.fillRect(7+40*e,745-t+16*o,22,4)}n.textAlign="center",n.fillStyle="#73ffe1",n.font="bold 27px monospace",n.fillText("A H M E D   O S     /     P H O T O   L A B",600,60);for(let l=0;l<2;l++){let i=document.createElement("canvas");i.width=i.height=720,drawAhmed(!1,{c:i,ctx:i.getContext("2d"),yaw:l?-.18:.18,pitch:-.17,photo:!0,playing:!0,action:l?"wave":"",style:l?{skin:e,tee:t,dark:o,noFrames:a%2}:null}),n.drawImage(i,l?448:28,64,700,700)}n.fillStyle="#f3fcff",n.font="bold 35px Arial",n.fillText("Ahmed Ayman   ×   "+(i.trim()||l[a][0]),600,760,1100)}s()}]];let u,b=1;function y(e,t,n,o="osBtn"){let l=document.createElement("button");return l.className=o,l.textContent=t,l.onclick=n,e.append(l),l}function g(e,t,n){let o=document.createElement("a");return o.className="osBtn",o.textContent=t,o.href=n,o.rel="noopener",o.target="_blank",e.append(o),o}function v(e,t="taskRow"){let n=document.createElement("div");return n.className=t,e.append(n),n}function M(e){for(let t of p.values())t.tab.classList.toggle("active",t===e);e.el.hidden=!1,e.tab.classList.remove("sleep"),e.el.style.zIndex=++b,e.tab.scrollIntoView({block:"nearest",inline:"nearest"})}function S(e){e.el.hidden=!0,e.tab.classList.remove("active"),e.tab.classList.add("sleep")}function w(e){let t=m.clientWidth,n=m.clientHeight,o=e.max||t<710,l=o?t:Math.min(610,t-12),a=o?n:Math.min(505,n-18);Object.assign(e.el.style,{width:l+"px",height:a+"px",left:(o?0:Math.max(0,Math.min(t-l,e.x)))+"px",top:(o?0:Math.max(0,Math.min(n-a,e.y)))+"px"})}function x(t){if(p.has(t)){let e=p.get(t);return M(e),void w(e)}let n=f.find(e=>e[0]===t);if(!n)return;let o=v(m,"osWin"),l=v(o,"winTop"),a=v(o,"winBody"),i=p.size%5;o.setAttribute("role","region"),o.ariaLabel=n[1],l.innerHTML="<b>"+n[1]+"</b>";let r={el:o,x:Math.min(246,.24*m.clientWidth)+32*i,y:15+34*i,max:!1};p.set(t,r),r.tab=y(e("shelf"),n[1],()=>{o.hidden||+o.style.zIndex!==b?M(r):S(r)}),y(l,"−",()=>S(r)).ariaLabel=L("Minimize","تصغير"),y(l,"□",()=>{r.max=!r.max,w(r)}).ariaLabel=L("Maximize or restore","تكبير أو استعادة"),y(l,"×",()=>{o.remove(),r.tab.remove(),p.delete(t)}).ariaLabel=L("Close","إغلاق"),o.onpointerdown=()=>M(r);let c=null;l.onpointerdown=e=>{e.target.closest("button")||r.max||m.clientWidth<710||(l.setPointerCapture(e.pointerId),c=[e.clientX-o.offsetLeft,e.clientY-o.offsetTop])},l.onpointermove=e=>{c&&(r.x=e.clientX-c[0],r.y=e.clientY-c[1],w(r))},l.onlostpointercapture=()=>c=null,M(r),w(r),n[4](a)}f.forEach(([t,n,o,l])=>{y(e("dock"),n,()=>x(t),"").innerHTML='<i style="--tint:'+o+'"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+l+'"/></svg></i>'+n}),e("homeOS").onclick=()=>p.forEach(S),e("exitOS").onclick=()=>h.close(),new ResizeObserver(()=>p.forEach(w)).observe(m),window.openAhmedOS=e=>{if(!h.open){h.showModal();let e=()=>h.querySelector("time").textContent=(new Date).toLocaleTimeString(L("en-US","ar-EG"),{hour:"2-digit",minute:"2-digit"});e(),u=setInterval(e,3e4)}e&&x(e)},h.onclose=()=>{clearInterval(u),h.querySelectorAll("video").forEach(e=>e.pause())};const A=y(e("objects"),"◈ Ahmed OS",()=>window.openAhmedOS(),"pill");A.id="osBtn",e("objects").prepend(A);y(e("launch"),"◈ Ahmed OS",()=>window.openAhmedOS(),"pill");y(e("acts"),L("Selfie with Ahmed","سيلفي مع أحمد"),()=>window.openAhmedOS("selfie")),y(e("objects"),L("All projects","كل المشاريع"),()=>location.hash="projects","pill");const k=e=>{h.close(),cards[e].click()};function E(e,t=!1){const n=v(e,"osTiles");data.forEach(([o,l],a)=>{y(n,l,()=>{if(!t)return k(a);let n=e.querySelector("video");n.src="scene"+a+".mp4",n.play().catch(()=>{}),e.scrollTop=0},"osTile").innerHTML='<img loading=lazy src="'+o+'.webp" alt="">'+l})}})();
+;(()=>{
+const by=id=>document.getElementById(id),curtain=by('curtain'),canvas=curtain.querySelector('canvas'),ctx=canvas.getContext('2d')
+let launched=false,welcomed=false,pending=false
+const greeting=L("Welcome to Ahmed's portfolio!",'أهلًا بك في معرض أعمال أحمد!')
+const toast=document.createElement('div');toast.id='voiceToast';toast.setAttribute('role','status');toast.hidden=true;document.body.append(toast)
+const welcomeAudio=new Audio('welcome.mp3');welcomeAudio.preload='auto'
+function welcome(){
+if(welcomed||pending||!launched||document.hidden)return
+pending=true
+welcomeAudio.play().then(()=>{welcomed=true;pending=false;window.aaTalking=true;greet()}).catch(()=>{pending=false})
+}
+welcomeAudio.addEventListener('ended',()=>window.aaTalking=false)
+welcomeAudio.addEventListener('pause',()=>window.aaTalking=false)
+window.stopWelcome=()=>{welcomeAudio.pause();welcomed=true;pending=false;window.aaTalking=false}
+function enter(){
+if(launched)return
+launched=true;document.documentElement.classList.remove('screening');curtain.remove()
+localStorage.aaFilm1='1';greet()
+toast.textContent=greeting;toast.hidden=false;setTimeout(()=>toast.hidden=true,2600)
+welcome()
+}
+document.addEventListener('visibilitychange',welcome)
+for(let name of ['click','keydown','touchend'])document.addEventListener(name,()=>{if(!welcomed&&launched){welcome()}},{capture:true,passive:true})
+if(document.documentElement.classList.contains('screening')){
+curtain.querySelector('button').textContent=L('Skip ↗','تخطي ↖');curtain.querySelector('button').onclick=enter
+const esc=ev=>{if(ev.key==='Escape')enter()};document.addEventListener('keydown',esc,{once:true})
+let seed=93;const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+const dots=[]
+for(const [ax,ay,bx,by] of [[-1,.45],[-.52,-.53],[-.05,.45],[.42,-.53]].map(([x,y],i)=>[x,y,x+.475,i%2?.45:-.53]).concat([[-.8,.08], [.155,.08]].map(([x,y])=>[x,y,x+.55,y]))){
+for(let i=0;i<48;i++){let r=i/48;dots.push([ax+(bx-ax)*r,ay+(by-ay)*r,rand(),rand(),rand(),rand()])}
+}
+const portrait=document.createElement('canvas');portrait.width=portrait.height=500
+const actor={c:portrait,ctx:portrait.getContext('2d'),yaw:.13,pitch:-.19,seated:true,playing:true,action:'wave'}
+let origin
+const clamp=x=>Math.min(1,Math.max(0,x))
+function intro(now){
+if(launched)return
+origin??=now;let t=(now-origin)/1000
+if(t>=3)return enter()
+let w=innerWidth,h=innerHeight,k=Math.min(devicePixelRatio,1.5),size=Math.min(w*.33,h*.48)
+if(canvas.width!==Math.floor(w*k)||canvas.height!==Math.floor(h*k)){canvas.width=w*k;canvas.height=h*k}
+ctx.setTransform(k,0,0,k,w*k/2,h*k*.46)
+let gradient=ctx.createRadialGradient(0,0,1,0,0,w*.8);gradient.addColorStop(0,'#112e51');gradient.addColorStop(1,'#040817');ctx.fillStyle=gradient;ctx.fillRect(-w,-h,w*2,h*2)
+const zoom=1+22*clamp((t-1.17)/.72)**3
+ctx.textAlign='center'
+for(let [a,b,x,y,z,r] of dots){
+let m=clamp((t-z*.32)/.77),f=(1-m)**3
+let X=((x-.5)*w*f+a*size*(1-f))*zoom,Y=((y-.5)*h*f+b*size*(1-f))*zoom
+ctx.globalAlpha=(.35+.65*r)*(1-clamp((t-1.4)/.52));ctx.fillStyle=r>.55?'#79fbda':r>.1?'#60dfff':'#cdc6ff'
+ctx.font='bold '+Math.min(80,Math.round((10+size*.035)*zoom))+'px monospace'
+ctx.fillText(String(Math.floor(r*10)),X,Y)
+}
+for(let i=0;i<96;i++){let s=i*2.4,l=(i*63+60*t)%530+34,r=l*(1+2*clamp((t-1.1)/.89)),vx=cos(s),vy=sin(s);ctx.globalAlpha=.45;line(ctx,[[r*vx,r*vy],[(r+1+35*sin(Math.PI*clamp((t-1.16)/.86)))*vx,(r+1+35*sin(Math.PI*clamp((t-1.16)/.86)))*vy]],'#63c9ed',1.4)}
+let reveal=clamp((t-1.55)/.42);ctx.globalAlpha=reveal
+if(reveal){drawAhmed(false,actor);let u=Math.min(w*.68,h*.51)*(1-(1-reveal)*.5);ctx.drawImage(portrait,-u/2,-u*.58,u,u)}
+ctx.globalAlpha=clamp((t-1.7)/.35);ctx.fillStyle='#e7ffff';ctx.font='bold '+Math.min(44,w*.057)+'px Space,Arial';ctx.fillText('Turning Data Into Decisions.',0,Math.min(h*.31,w*.37),w*.92)
+ctx.globalAlpha=1;ctx.fillStyle='#53f8d6';ctx.fillRect(-w/2,h*.54-4,w*t/3,4)
+requestAnimationFrame(intro)
+}
+requestAnimationFrame(intro)
+}else enter()
+const os=document.createElement('dialog');os.id='deskOS';os.setAttribute('aria-label','Ahmed OS')
+os.innerHTML='<div id=osBar><strong>◈ Ahmed OS</strong><time></time><button class=osBtn id=homeOS>'+L('Desktop','سطح المكتب')+'</button><button id=exitOS class=osBtn>'+L('Exit','خروج')+' ×</button></div><div id=desktop><div id=osMark><svg viewBox="0 0 210 115" fill="none" stroke="#62efdb" stroke-width="11"><path d="M9 105 55 12 102 105M31 67h49M87 75l31-63 46 93M100 67h46"/></svg><span>AHMED AYMAN · DATA LAB</span></div><div id=dock></div></div><div id=shelf></div>'
+document.body.append(os)
+const desk=by('desktop'),windows=new Map()
+const apps=[
+['files',L('File Explorer','المشاريع'),'#1761b8','M2 6h7l3 3h10v12H2z M2 11h20',files],
+['terminal',L('Terminal','الطرفية'),'#156065','M3 4h18v16H3z M7 9l3 3-3 3m6 0h4',terminal],
+['analytics',L('Analytics','التحليلات'),'#8156cd','M4 4v16h17M8 15v-5m5 5V6m5 9v-3',analytics],
+['resume',L('Resume','السيرة الذاتية'),'#385add','M5 2h10l4 5v15H5zM9 8h3M9 12h6M9 16h5',resume],
+['gallery',L('Gallery','المعرض'),'#b43e7a','M3 3h18v18H3zM3 17l6-5 4 3 4-6 4 6M8 8h1',gallery],
+['certs',L('Certificates','الشهادات'),'#bc7422','M12 3a6 6 0 1 1 0 12 6 6 0 1 1 0-12M8 14l-2 7 6-3 6 3-2-7',certs],
+['mail',L('Mail','البريد'),'#1271a8','M2 5h20v15H2zM2 6l10 8L22 6',mail],
+['selfie',L('Selfie','سيلفي'),'#087d74','M2 7h5l2-3h6l2 3h5v14H2zM12 10a4 4 0 1 1 0 8 4 4 0 1 1 0-8',selfie]
+]
+let layer=1
+function button(parent,name,act,style='osBtn'){let b=document.createElement('button');b.className=style;b.textContent=name;b.onclick=act;parent.append(b);return b}
+function link(parent,name,url){let a=document.createElement('a');a.className='osBtn';a.textContent=name;a.href=url;a.rel='noopener';a.target='_blank';parent.append(a);return a}
+function row(parent,cls='taskRow'){let a=document.createElement('div');a.className=cls;parent.append(a);return a}
+function bring(w){for(let v of windows.values())v.tab.classList.toggle('active',v===w);w.el.hidden=false;w.tab.classList.remove('sleep');w.el.style.zIndex=++layer;w.tab.scrollIntoView({block:'nearest',inline:'nearest'})}
+function minimize(w){w.el.hidden=true;w.tab.classList.remove('active');w.tab.classList.add('sleep')}
+function fit(w){
+let W=desk.clientWidth,H=desk.clientHeight,full=w.max||W<710
+let width=full?W:Math.min(610,W-12),height=full?H:Math.min(505,H-18)
+Object.assign(w.el.style,{width:width+'px',height:height+'px',left:(full?0:Math.max(0,Math.min(W-width,w.x)))+'px',top:(full?0:Math.max(0,Math.min(H-height,w.y)))+'px'})
+}
+function openApp(id){
+if(windows.has(id)){let w=windows.get(id);bring(w);fit(w);return}
+let a=apps.find(x=>x[0]===id);if(!a)return
+let win=row(desk,'osWin'),top=row(win,'winTop'),body=row(win,'winBody'),n=windows.size%5
+win.setAttribute('role','region');win.ariaLabel=a[1];top.innerHTML='<b>'+a[1]+'</b>'
+let w={el:win,x:Math.min(246,desk.clientWidth*.24)+n*32,y:15+n*34,max:false};windows.set(id,w)
+w.tab=button(by('shelf'),a[1],()=>{if(!win.hidden&&+win.style.zIndex===layer)minimize(w);else bring(w)})
+button(top,'−',()=>minimize(w)).ariaLabel=L('Minimize','تصغير')
+button(top,'□',()=>{w.max=!w.max;fit(w)}).ariaLabel=L('Maximize or restore','تكبير أو استعادة')
+button(top,'×',()=>{win.remove();w.tab.remove();windows.delete(id)}).ariaLabel=L('Close','إغلاق')
+win.onpointerdown=()=>bring(w)
+let start=null
+top.onpointerdown=ev=>{if(ev.target.closest('button')||w.max||desk.clientWidth<710)return
+top.setPointerCapture(ev.pointerId);start=[ev.clientX-win.offsetLeft,ev.clientY-win.offsetTop]}
+top.onpointermove=ev=>{if(start){w.x=ev.clientX-start[0];w.y=ev.clientY-start[1];fit(w)}}
+top.onlostpointercapture=()=>start=null
+bring(w);fit(w);a[4](body)
+}
+apps.forEach(([id,title,color,path])=>{
+let b=button(by('dock'),title,()=>openApp(id),'')
+b.innerHTML='<i style="--tint:'+color+'"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg></i>'+title
+})
+by('homeOS').onclick=()=>windows.forEach(minimize);by('exitOS').onclick=()=>os.close()
+new ResizeObserver(()=>windows.forEach(fit)).observe(desk)
+let timer
+window.openAhmedOS=(app)=>{
+if(!os.open){os.showModal();let update=()=>os.querySelector('time').textContent=new Date().toLocaleTimeString(L('en-US','ar-EG'),{hour:'2-digit',minute:'2-digit'});update();timer=setInterval(update,30000)}
+if(app)openApp(app)
+}
+os.onclose=()=>{clearInterval(timer);os.querySelectorAll('video').forEach(v=>v.pause())}
+const shortcut=button(by('objects'),'◈ Ahmed OS',()=>window.openAhmedOS(),'pill');shortcut.id='osBtn';by('objects').prepend(shortcut)
+const direct=button(by('launch'),'◈ Ahmed OS',()=>window.openAhmedOS(),'pill')
+button(by('acts'),L('Selfie with Ahmed','سيلفي مع أحمد'),()=>window.openAhmedOS('selfie'))
+button(by('objects'),L('All projects','كل المشاريع'),()=>location.hash='projects','pill')
+const project=(i)=>{os.close();cards[i].click()}
+function tiles(el,demo=false){
+const area=row(el,'osTiles')
+data.forEach(([file,name],i)=>{let b=button(area,name,()=>{if(!demo)return project(i)
+let v=el.querySelector('video');window.stopWelcome?.();v.src='scene'+i+'.mp4';v.play().catch(()=>{});el.scrollTop=0},'osTile')
+b.innerHTML='<img loading=lazy src="'+file+'.webp" alt="">'+name})
+}
+function files(el){el.innerHTML='<h4>'+L('Projects · 7 case studies','المشاريع · ٧ دراسات حالة')+'</h4>';tiles(el)}
+function gallery(el){
+el.innerHTML='<h4>'+L('Project films','أفلام المشاريع')+'</h4><video controls playsinline preload=none poster="01-StockPulse.webp" src="scene0.mp4"></video>'
+el.querySelector('video').addEventListener('play',()=>window.stopWelcome?.());const bar=row(el);link(bar,L('Event posts & photos ↗','صور ومنشورات الفعاليات ↗'),'https://www.linkedin.com/in/ahmed-ayman-g/recent-activity/all/')
+button(bar,L('My journey','رحلتي'),()=>{os.close();location.hash='experience'})
+button(bar,L('Photo studio','استوديو الصور'),()=>openApp('selfie'))
+tiles(el,true)
+}
+function resume(el){
+for(let job of ['Analyst','Engineer']){
+let url='Ahmed-Ayman-Data-'+job+'.pdf'
+let box=row(el,'osTile');box.innerHTML='<h4>'+L('Data '+job,job==='Analyst'?'محلل بيانات':'مهندس بيانات')+'</h4>'
+let r=row(box);link(r,L('Read PDF ↗','فتح PDF ↗'),url);link(r,L('Download','تحميل'),url).download=url
+}
+}
+function certs(el){
+const cert=$('#cert')
+el.innerHTML='<h3>'+cert.querySelector('h3').textContent+'</h3>'
+cert.querySelectorAll('p').forEach(p=>el.append(p.cloneNode(true)))
+link(el,L('LinkedIn credentials ↗','شهاداتي على لينكدإن ↗'),cert.querySelector('a').href)
+}
+function mail(el){
+const addr='ahmedagoda10711@gmail.com'
+el.innerHTML='<h4 dir=ltr>'+addr+'</h4><p>'+L('Prepare an email, then review and send it in your mail app.','جهز الرسالة ثم راجعها وأرسلها من تطبيق البريد.')+'</p><label>'+L('Subject','العنوان')+'<input maxlength=130></label><label>'+L('Message','الرسالة')+'<textarea rows=5 maxlength=1300></textarea></label>'
+const r=row(el)
+button(r,L('Open email draft','فتح المسودة'),()=>location.href='mailto:'+addr+'?subject='+encodeURIComponent(el.querySelector('input').value)+'&body='+encodeURIComponent(el.querySelector('textarea').value))
+link(r,'LinkedIn ↗','https://www.linkedin.com/in/ahmed-ayman-g/')
+}
+function terminal(el){
+let box=row(el,'shell');box.innerHTML='<pre></pre><form><span>ahmed:~$</span><input aria-label="Command" autocomplete=off spellcheck=false maxlength=100><button type=submit>↵</button></form>'
+const output=box.querySelector('pre'),input=box.querySelector('input')
+const help='help · whoami · ls · project 1–7 · clear\nopen '+apps.map(a=>a[0]).join(' | ')
+output.textContent='Ahmed OS / '+L('Portfolio commands','أوامر الموقع')+'\n'+help+'\n'
+box.querySelector('form').onsubmit=ev=>{ev.preventDefault();let q=input.value.trim().toLowerCase();input.value='';output.textContent+='$ '+q+'\n'
+if(q==='clear')output.textContent=''
+else if(q==='help')output.textContent+=help+'\n'
+else if(q==='ls')output.textContent+=data.map((v,i)=>i+1+' · '+v[1]).join('\n')+'\n'
+else if(q==='whoami')output.textContent+='Ahmed Ayman · Data Analyst & Engineer · Cairo\n'
+else if(/^project [1-7]$/.test(q))project(+q.slice(-1)-1)
+else if(q.startsWith('open ')&&apps.some(a=>a[0]===q.slice(5)))openApp(q.slice(5))
+else output.textContent+=L('Unknown command. Type help.','أمر غير معروف. اكتب help')+'\n'
+output.textContent=output.textContent.slice(-3500);el.scrollTop=el.scrollHeight}
+input.focus()
+}
+function analytics(el){
+el.innerHTML='<h4>'+L('Orders · sample dashboard','الطلبات · لوحة تجريبية')+'</h4><p>'+L('Same 144 demo orders as the SQL playground. Select a bar to drill down.','نفس الطلبات الـ١٤٤ التجريبية في محرر SQL. اضغط على عمود للتفاصيل.')+'</p>'
+const r=row(el),total=row(el,'osTile'),bar=row(el,'osBars'),fields=['country','product','month']
+const options=(labels)=>{let s=document.createElement('select');labels.forEach((a,i)=>s.add(new Option(a,i)));s.onchange=render;r.append(s);return s}
+const dim=options([L('Country','الدولة'),L('Product','المنتج'),L('Month','الشهر')]),measure=options([L('Sales','المبيعات'),L('Units','الكمية')])
+let filter=null;button(r,L('Reset','استعادة'),()=>{filter=null;render()})
+const rows=Array.from({length:144},(_,i)=>({country:['Egypt','Jordan','UAE','Kenya','Morocco','Ghana'][i%6],product:['Monitor','Mouse','Laptop','Keyboard'][Math.floor(i/6)%4],month:'2025-'+String(Math.floor(i/12)+1).padStart(2,'0'),sales:100+(i*71+i*i*17)%2300,units:1+(i*17)%11}))
+function render(){
+const group=fields[+dim.value],metric=+measure.value?'units':'sales',sums=new Map()
+let a=rows.filter(v=>!filter||v[filter[0]]===filter[1]);for(let v of a)sums.set(v[group],(sums.get(v[group])||0)+v[metric])
+const format=n=>(metric==='sales'?'$':'')+n.toLocaleString()
+total.textContent=(filter?filter[1]+' · ':'')+a.length+L(' orders · ',' طلب · ')+format(a.reduce((s,v)=>s+v[metric],0));bar.replaceChildren()
+for(let [name,n] of sums){let b=button(bar,'',()=>{filter=[group,name];dim.value=(+dim.value+1)%3;render()},'');b.innerHTML='<span>'+name+'</span><i style="width:'+100*n/Math.max(...sums.values())+'%"></i><b>'+format(n)+'</b>'}
+}render()
+}
+function selfie(el){
+const photo=document.createElement('canvas');photo.width=1200;photo.height=800;photo.className='osPhoto'
+const g=photo.getContext('2d'),controls=row(el),palette=[
+['Nova',['#cb885c','#9d5a3b','#f3b789'],['#7958e5','#46368c','#b2a5fa'],['#402341','#23192d','#6d4766']],
+['Jade',['#93563b','#673221','#c88764'],['#0bbaa7','#047665','#51e8d1'],['#241e2e','#181522','#413149']],
+['Sol',['#fac7ab','#dc9573','#ffdfc6'],['#e57c35','#96451e','#ffb95a'],['#915331','#5b311c','#ce8a4d']],
+['Sky',['#e7aa88','#b87d5a','#f8cbb4'],['#258bea','#1357a9','#78beff'],['#254470','#152746','#4e76a9']],
+['Luna',['#efba99','#c88768','#ffddc0'],['#c26fab','#813e71','#f09dca'],['#372030','#1c1321','#68425d'],'long'],
+['Mira',['#b87f59','#89583f','#e9ad88'],['#3eaca9','#246f73','#83e0cd'],['#241923','#120f19','#4f3450'],'bob']]
+let user=0,nick=''
+el.append(photo)
+const field=document.createElement('input');field.placeholder=L('Your name (optional)','اسمك (اختياري)');field.ariaLabel=field.placeholder;field.maxLength=24;field.oninput=()=>{nick=field.value;draw()};el.append(field)
+const r=row(el)
+button(r,L('Save selfie ↓','حفظ الصورة ↓'),()=>{let link=document.createElement('a');link.download='Ahmed-and-friends.png';photo.toBlob(blob=>{if(!blob)return;link.href=URL.createObjectURL(blob);document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000)})})
+const choices=palette.map(([name],i)=>button(controls,name,()=>{user=i;draw()}))
+function draw(){
+choices.forEach((b,i)=>b.classList.toggle('active',i===user))
+const [,skin,tee,dark,hair]=palette[user]
+let bg=g.createLinearGradient(0,0,1160,780);bg.addColorStop(0,'#06152e');bg.addColorStop(.5,'#252459');bg.addColorStop(1,'#114861');g.fillStyle=bg;g.fillRect(0,0,1200,800)
+for(let j=0;j<180;j++){g.fillStyle='#8fe9ff88';g.fillRect(j*79%1200,j*j*41%800,3,3)}
+for(let j=0;j<30;j++){let h=90+150*Math.abs(sin(j*13));g.fillStyle='#091933';g.fillRect(j*40,730-h,39,h);g.fillStyle='#4d88ae';for(let i=0;i<5;i++)g.fillRect(7+j*40,745-h+16*i,22,4)}
+g.textAlign='center';g.fillStyle='#73ffe1';g.font='bold 27px monospace';g.fillText('A H M E D   O S     /     P H O T O   L A B',600,60)
+for(let i=0;i<2;i++){
+let c=document.createElement('canvas');c.width=c.height=720
+drawAhmed(false,{c,ctx:c.getContext('2d'),yaw:i?-.18:.18,pitch:-.17,photo:true,playing:true,action:i?'wave':'',style:i?{skin,tee,dark,noFrames:user%2||!!hair,hair}:null})
+g.drawImage(c,i?448:28,64,700,700)
+}
+g.fillStyle='#f3fcff';g.font='bold 35px Arial';g.fillText('Ahmed Ayman   ×   '+(nick.trim()||palette[user][0]),600,760,1100)
+}draw()
+}
+})()

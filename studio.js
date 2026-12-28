@@ -1,1 +1,147 @@
-const all=e=>Array.from(document.querySelectorAll(e)),svg=e=>'<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">'+e+"</svg>";function group(e,t,o,r){let i=$(e);t.forEach((e,t)=>{let n=document.createElement("button");n.title=e,n.ariaLabel=e,n.innerHTML=r?svg(r[t]):e,n.onclick=()=>{Array.from(i.children).forEach(e=>e.setAttribute("aria-pressed",e===n)),o(t)},i.append(n)}),i.firstChild.click()}const cards=all(".project"),categories=[[1],[1,2],[2],[1],[3],[3]];group("#filters",["All","Engineering","Analytics","Databases"],e=>cards.forEach((t,o)=>t.hidden=!!e&&!categories[o].includes(e)));for(let e of cards){const t=e.querySelector("img");e.onpointermove=o=>{if("mouse"!=o.pointerType||reduced.matches)return;let r=e.getBoundingClientRect();t.style.transform="rotateX("+10*(.5-(o.clientY-r.top)/r.height)+"deg) rotateY("+12*((o.clientX-r.left)/r.width-.5)+"deg)"},e.onpointerleave=()=>t.style.transform=""}const reduced=matchMedia("(prefers-reduced-motion:reduce)"),T=2*Math.PI,{sin:sin,cos:cos}=Math;let stopped=reduced.matches,form=3,level=0,clock=0,dirty=!0;function sync(){let e=$("#pause");e.title=e.ariaLabel=stopped?"Play animation":"Pause animation",e.innerHTML=svg(stopped?'<path d="M7 4L20 12 7 20Z" fill="currentColor"/>':'<path d="M9 5V19 M15 5V19" stroke-width="3"/>'),dirty=!0}function surface(e,t,o){let r=$(e),i=r.getContext("2d"),n={c:r,ctx:i,yaw:t,pitch:o,on:!1,drag:!1};function l(e,t){n.yaw+=.009*e,n.pitch+=.009*t,n===orb&&3===form&&(n.pitch=Math.max(-.45,Math.min(.4,n.pitch))),dirty=!0}return new IntersectionObserver(([e])=>{n.on=e.isIntersecting,dirty=!0}).observe(r),new ResizeObserver(()=>{let e=Math.min(1.75,1.25*devicePixelRatio);r.width=r.clientWidth*e,r.height=r.clientHeight*e,dirty=!0}).observe(r),r.onpointerdown=e=>{r.setPointerCapture(e.pointerId),n.drag=!0},r.onlostpointercapture=()=>n.drag=!1,r.onpointermove=e=>{n.drag&&l(e.movementX,e.movementY)},r.onkeydown=e=>{e.key.startsWith("Arrow")&&(e.preventDefault(),l("ArrowLeft"===e.key?-12:"ArrowRight"===e.key?12:0,"ArrowDown"===e.key?12:"ArrowUp"===e.key?-12:0))},n}sync(),$("#pause").onclick=()=>{stopped=!stopped,sync()},reduced.onchange=()=>{stopped=reduced.matches,sync()},theme.addEventListener("click",()=>dirty=!0);const orb=surface("#orb",.25,-.32),stack=surface("#stack",.68,.4);function camera(e,t){let o=cos(e.yaw+t),r=sin(e.yaw+t),i=cos(e.pitch),n=sin(e.pitch),l=e.c.width,a=e.c.height;return(t,s,c)=>{let d=t*o-c*r,h=t*r+c*o,f=s*i-h*n,p=s*n+h*i,m=Math.min(l,a)*(e===stack?.372:.421)/(1-.19*p);return[l/2+d*m,a/2+f*m,p]}}const norm=e=>e.map(t=>t/Math.hypot(...e)),cross=([e,t,o],[r,i,n])=>[t*n-o*i,o*r-e*n,e*i-t*r];let models=[[],[],[]];function path(e){let t=.59+.22*cos(3*e);return[t*cos(2*e+.5),t*sin(2*e+.5),.39*sin(3*e)]}let M=280,N=52;for(let e=0;e<M;e++){let t=e*T/M,o=path(t),r=norm(path(t+.002).map((e,t)=>e-o[t])),i=norm(cross(r,[0,0,1])),n=cross(r,i);for(let r=0;r<N;r++){let l=r*T/N+1.5*t,a=r/(N-1),s=(a-.5)*Math.PI;models[0].push(o.map((e,t)=>e+.205*(i[t]*cos(l)+n[t]*sin(l))));let c=.87+.06*sin(6*t+8*s)*cos(s);models[1].push([c*cos(t)*cos(s),c*sin(s),c*sin(t)*cos(s)]);let d=e/M*1.52-.76,h=1.52*a-.76;models[2].push([d,.24*sin(6*d+2*h)+.17*cos(6*h-3*d),h])}}let startPoint,transition=1,prior=0,waveAt=0;function greet(){waveAt=clock-(stopped?1:0),dirty=!0}function line(e,t,o,r=1){e.beginPath();for(let o of t)e.lineTo(o[0],o[1]);e.strokeStyle=o,e.lineWidth=r,e.stroke()}function drawHero(e){let{ctx:t,c:o}=orb,r=o.height/500,i=camera(orb,.22*sin(.38*clock)),n=transition**2*(3-2*transition);t.clearRect(0,0,o.width,o.height),t.globalCompositeOperation=e?"source-over":"lighter";for(let i=0;i<2;i++){let n=[];for(let e=0;e<=180;e++){let t=T*e/180,r=i?.43:-.43,l=cos(t)*o.width*.46,a=sin(t)*o.height*.25;n.push([o.width/2+l*cos(r)-a*sin(r),o.height/2+l*sin(r)+a*cos(r)])}line(t,n,e?"#25599732":"#849fec37",.8*r);let[l,a]=n[Math.floor((8*clock+35+90*i)%180)];t.fillStyle=i?"#807bff":"#1de4cb",t.shadowColor=t.fillStyle,t.shadowBlur=10*r,t.beginPath(),t.arc(l,a,3*r,0,T),t.fill(),t.shadowBlur=0}let l=models[form],a=[];for(let o=0;o<M;o++){let s=o*T/M,c=177+70*(.5+.5*cos(2*s+.28*clock)),d=[];t.fillStyle="hsl("+c+",95%,"+(e?36:64)+"%)";for(let e=0;e<N;e++){let c=o*N+e,h=l[c],f=h[0],p=h[1],m=h[2];if(n<1){let e=models[prior][c];f=n*f+(1-n)*e[0],p=n*p+(1-n)*e[1],m=n*m+(1-n)*e[2]}2===form&&(p+=.09*sin(2*s-2*clock)*n);let u=i(f,p,m);d.push(u);let g=Math.max(.1,Math.min(.99,.56+.55*u[2])),y=r*(.62+g)*(e%6==0?1.5:1);t.globalAlpha=g,t.fillRect(u[0],u[1],y,y),o&&e%5==0&&(t.globalAlpha=.56*g,line(t,[a[e],u],t.fillStyle,.76*r))}o%4==0&&(t.globalAlpha=.16,line(t,d,t.fillStyle,.72*r)),a=d}t.globalAlpha=1}orb.yaw=-.32,orb.pitch=-.13,orb.c.addEventListener("pointerdown",e=>startPoint=[e.clientX,e.clientY]),orb.c.addEventListener("pointerup",e=>{3===form&&startPoint&&Math.hypot(e.clientX-startPoint[0],e.clientY-startPoint[1])<7&&greet()}),orb.c.addEventListener("keydown",e=>{3===form&&"Enter"===e.key&&greet()}),group("#forms",["Ahmed","Knot","Globe","Wave"],e=>{let t=(e+3)%4;3===t&&greet(),$(".art").classList.toggle("welcome",3===t),t===form&&3!==t||(prior=form,form=t,transition=stopped||reduced.matches||3===prior||3===t?1:0,orb.yaw=[.25,.25,.68,-.32][t],orb.pitch=[-.32,-.25,.58,-.13][t],dirty=!0)},['<path d="M6 3h12v12H6zM9 8v2m6-2v2M3 22v-4h18v4"/>','<g transform="rotate(-38 12 12)"><ellipse cx="12" cy="12" rx="10" ry="5"/><ellipse cx="12" cy="12" rx="5" ry="10"/></g>','<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12H21"/>','<path d="M2 8Q7 2 12 8T22 8M2 13Q7 7 12 13T22 13M2 18Q7 12 12 18T22 18"/>']);const stages=["Market prices and financial news arrive in different formats. Airflow schedules the ingestion workflows.","Python checks incoming records against expected schemas. Failed records can be investigated before reporting.","SQL and dbt organize cleaned price and news records into analytical tables in DuckDB.","Nine dashboards and a REST API use the prepared data to explore market movements."];function drawStack(e){let{ctx:t,c:o}=stack,r=camera(stack,.24*sin(.5*clock)),i=o.height/430;t.clearRect(0,0,o.width,o.height);let n=e?["#005cc4","#007967","#4a49ce","#8529b8"]:["#438fff","#37f1dd","#8f87ff","#d58eff"];for(let s of[-.44,.44])for(let c of[-.44,.44]){line(t,[r(s,.68,c),r(s,-.68,c)],n[1]+"77",1.6*i);let d=r(s,.68-(.35*clock+s+c+2)%1*1.36,c);t.fillStyle=n[1],t.fillRect(d[0]-2*i,d[1]-2*i,4*i,4*i)}for(let h=0;h<4;h++){let f=cos(stack.pitch)>0?h:3-h,p=.64-.42*f,m=n[f],u=f===level;function l(e,o,n,l,a,s,c){let d=[[e-n,o-l],[e+n,o-l],[e+n,o+l],[e-n,o+l]].map(([e,t])=>r(e,s,t)),h=[[e-n,o-l],[e+n,o-l],[e+n,o+l],[e-n,o+l]].map(([e,t])=>r(e,s-a,t));function f(e,o){line(t,[...e,e[0]],m+(u?"ef":"85"),i*(u?1.5:.85)),t.fillStyle=o,t.fill()}for(let e=0;e<4;e++){let t=(e+1)%4;f([d[e],d[t],h[t],h[e]],m+(c?"66":"20"))}f(h,m+(c?"cf":u?"55":"20"))}t.shadowBlur=u?14*i:0,t.shadowColor=m,l(0,0,.61,.61,.09,p,!1),t.shadowBlur=0,t.shadowBlur=0;for(let g=-1;g<=1;g++)for(let y=-1;y<=1;y++)l(.31*g,.31*y,.115,.115,3===f?.12+.08*g+.04*y:.032,p-.095,!0)}const a=window.packet;if(a){const w=Math.min(1,(performance.now()-a.at)/1120);for(let k=0;k<12;k++){let b=stopped?1:Math.min(1,1.38*w-.033*k),[M,v]=r(.31*(k%4-1.5),.5-.42*(a.i+Math.min(1,3-a.i)*b),.29*(Math.floor(k/4)-1));t.fillStyle=n[a.i],t.shadowColor=t.fillStyle,t.shadowBlur=18*i,t.fillRect(M-4*i,v-4*i,8*i,8*i)}t.shadowBlur=0}}group("#stages",["Ingest","Validate","Model","Report"],e=>{level=e,$("#stageInfo").textContent=stages[e],dirty=!0});let lastPaint=-100;function frame(e){if((dirty||!stopped||transition<1)&&e-lastPaint>32&&(orb.on||stack.on||!document.querySelector("#guide").hidden||window.roomOn)&&!d.open){let t=Math.min(.05,(e-lastPaint)/1e3);lastPaint=e,stopped||orb.drag||stack.drag||(clock+=t),transition=Math.min(1,transition+1.45*t);let o=document.body.classList.contains("light");orb.on&&(3===form?drawAhmed(o):drawHero(o)),stack.on&&drawStack(o),dirty=!1}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+const all=s=>Array.from(document.querySelectorAll(s)),svg=b=>'<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">'+b+'</svg>'
+function group(sel,labels,change,icons){
+let el=$(sel)
+labels.forEach((label,i)=>{
+let b=document.createElement('button');b.title=label;b.ariaLabel=label;b.innerHTML=icons?svg(icons[i]):label
+b.onclick=()=>{Array.from(el.children).forEach(v=>v.setAttribute('aria-pressed',v===b));change(i)}
+el.append(b)
+});el.firstChild.click()
+}
+const cards=all('.project'),categories=[[1],[1,2],[2],[1],[3],[3],[2]]
+group('#filters',['All','Engineering','Analytics','Databases'],n=>cards.forEach((b,i)=>b.hidden=!!n&&!categories[i].includes(n)))
+for(let card of cards){
+const image=card.querySelector('img')
+card.onpointermove=e=>{if(e.pointerType!='mouse'||reduced.matches)return
+let r=card.getBoundingClientRect()
+image.style.transform='rotateX('+(0.5-(e.clientY-r.top)/r.height)*10+'deg) rotateY('+((e.clientX-r.left)/r.width-.5)*12+'deg)'}
+card.onpointerleave=()=>image.style.transform=''
+}
+const reduced=matchMedia('(prefers-reduced-motion:reduce)'),T=Math.PI*2,{sin,cos}=Math
+let stopped=reduced.matches,form=3,level=0,clock=0,dirty=true
+function sync(){
+let b=$('#pause');b.title=b.ariaLabel=stopped?'Play animation':'Pause animation'
+b.innerHTML=svg(stopped?'<path d="M7 4L20 12 7 20Z" fill="currentColor"/>':'<path d="M9 5V19 M15 5V19" stroke-width="3"/>')
+dirty=true
+}
+sync();$('#pause').onclick=()=>{stopped=!stopped;sync()};reduced.onchange=()=>{stopped=reduced.matches;sync()}
+theme.addEventListener('click',()=>dirty=true)
+function surface(selector,yaw,pitch){
+let c=$(selector),ctx=c.getContext('2d'),obj={c,ctx,yaw,pitch,on:false,drag:false}
+new IntersectionObserver(([entry])=>{obj.on=entry.isIntersecting;dirty=true}).observe(c)
+new ResizeObserver(()=>{let scale=Math.min(1.75,devicePixelRatio*1.25);c.width=c.clientWidth*scale;c.height=c.clientHeight*scale;dirty=true}).observe(c)
+function move(x,y){obj.yaw+=x*.009;obj.pitch+=y*.009;if(obj===orb&&form===3)obj.pitch=Math.max(-.45,Math.min(.4,obj.pitch));dirty=true}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);obj.drag=true}
+c.onlostpointercapture=()=>obj.drag=false
+c.onpointermove=e=>{if(obj.drag)move(e.movementX,e.movementY)}
+c.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();move(e.key==='ArrowLeft'?-12:e.key==='ArrowRight'?12:0,e.key==='ArrowDown'?12:e.key==='ArrowUp'?-12:0)}}
+return obj
+}
+const orb=surface('#orb',.25,-.32),stack=surface('#stack',.68,.4)
+function camera(o,spin){
+let A=cos(o.yaw+spin),B=sin(o.yaw+spin),C=cos(o.pitch),D=sin(o.pitch),w=o.c.width,h=o.c.height
+return (x,y,z)=>{let X=x*A-z*B,Z=x*B+z*A,Y=y*C-Z*D,F=y*D+Z*C,k=Math.min(w,h)*(o===stack?.372:.421)/(1-F*.19);return [w/2+X*k,h/2+Y*k,F]}
+}
+const norm=a=>a.map(v=>v/Math.hypot(...a)),cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a]
+let models=[[],[],[]]
+function path(t){let r=.59+.22*cos(3*t);return [r*cos(2*t+.5),r*sin(2*t+.5),.39*sin(3*t)]}
+let M=280,N=52
+for(let i=0;i<M;i++){
+let t=i*T/M,p=path(t),v=norm(path(t+.002).map((x,k)=>x-p[k])),u=norm(cross(v,[0,0,1])),w=cross(v,u)
+for(let j=0;j<N;j++){
+let s=j*T/N+t*1.5,l=j/(N-1),b=(l-.5)*Math.PI
+models[0].push(p.map((x,k)=>x+.205*(u[k]*cos(s)+w[k]*sin(s))))
+let r=.87+.06*sin(6*t+8*b)*cos(b)
+models[1].push([r*cos(t)*cos(b),r*sin(b),r*sin(t)*cos(b)])
+let x=i/M*1.52-.76,z=l*1.52-.76
+models[2].push([x,.24*sin(6*x+z*2)+.17*cos(6*z-x*3),z])
+}}
+let transition=1,prior=0
+let waveAt=0
+function greet(){waveAt=clock-(stopped?1:0);dirty=true}
+orb.yaw=-.32;orb.pitch=-.13
+let startPoint
+orb.c.addEventListener('pointerdown',e=>startPoint=[e.clientX,e.clientY])
+orb.c.addEventListener('pointerup',e=>{if(form===3&&startPoint&&Math.hypot(e.clientX-startPoint[0],e.clientY-startPoint[1])<7)greet()})
+orb.c.addEventListener('keydown',e=>{if(form===3&&e.key==='Enter')greet()})
+group('#forms',['Ahmed','Knot','Globe','Wave'],index=>{
+let i=(index+3)%4
+if(i===3)greet()
+$('.art').classList.toggle('welcome',i===3)
+if(i===form&&i!==3)return
+prior=form;form=i;transition=stopped||reduced.matches||prior===3||i===3?1:0;orb.yaw=[.25,.25,.68,-.32][i];orb.pitch=[-.32,-.25,.58,-.13][i];dirty=true
+},[
+'<path d="M6 3h12v12H6zM9 8v2m6-2v2M3 22v-4h18v4"/>',
+'<g transform="rotate(-38 12 12)"><ellipse cx="12" cy="12" rx="10" ry="5"/><ellipse cx="12" cy="12" rx="5" ry="10"/></g>',
+'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12H21"/>',
+'<path d="M2 8Q7 2 12 8T22 8M2 13Q7 7 12 13T22 13M2 18Q7 12 12 18T22 18"/>'])
+function line(g,pts,color,width=1){g.beginPath();for(let p of pts)g.lineTo(p[0],p[1]);g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+function drawHero(light){
+let {ctx:g,c}=orb,k=c.height/500,P=camera(orb,.22*sin(clock*.38)),f=transition**2*(3-2*transition)
+g.clearRect(0,0,c.width,c.height)
+g.globalCompositeOperation=light?'source-over':'lighter'
+for(let n=0;n<2;n++){
+let pth=[]
+for(let j=0;j<=180;j++){let t=T*j/180,ang=n?.43:-.43,x=cos(t)*c.width*.46,y=sin(t)*c.height*.25;pth.push([c.width/2+x*cos(ang)-y*sin(ang),c.height/2+x*sin(ang)+y*cos(ang)])}
+line(g,pth,light?'#25599732':'#849fec37',k*.8)
+let [x,y]=pth[Math.floor((clock*8+35+n*90)%180)];g.fillStyle=n?'#807bff':'#1de4cb';g.shadowColor=g.fillStyle;g.shadowBlur=10*k;g.beginPath();g.arc(x,y,3*k,0,T);g.fill();g.shadowBlur=0
+}
+let m=models[form],lastRow=[]
+for(let i=0;i<M;i++){
+let t=i*T/M,clr=177+70*(.5+.5*cos(t*2+clock*.28)),row=[]
+g.fillStyle='hsl('+clr+',95%,'+(light?36:64)+'%)'
+for(let j=0;j<N;j++){
+let ix=i*N+j,v=m[ix],x=v[0],y=v[1],z=v[2]
+if(f<1){let old=models[prior][ix];x=f*x+(1-f)*old[0];y=f*y+(1-f)*old[1];z=f*z+(1-f)*old[2]}
+if(form===2)y+=.09*sin(t*2-clock*2)*f
+let p=P(x,y,z);row.push(p)
+let depth=Math.max(.1,Math.min(.99,.56+p[2]*.55)),size=k*(.62+depth)*(j%6===0?1.5:1)
+g.globalAlpha=depth;g.fillRect(p[0],p[1],size,size)
+if(i&&j%5===0){g.globalAlpha=depth*.56;line(g,[lastRow[j],p],g.fillStyle,k*.76)}
+}
+if(i%4===0){g.globalAlpha=.16;line(g,row,g.fillStyle,k*.72)}
+lastRow=row
+}
+g.globalAlpha=1
+}
+const stages=['Market prices and financial news arrive in different formats. Airflow schedules the ingestion workflows.','Python checks incoming records against expected schemas. Failed records can be investigated before reporting.','SQL and dbt organize cleaned price and news records into analytical tables in DuckDB.','Nine dashboards and a REST API use the prepared data to explore market movements.']
+group('#stages',['Ingest','Validate','Model','Report'],i=>{level=i;$('#stageInfo').textContent=stages[i];dirty=true})
+function drawStack(light){
+let {ctx:g,c}=stack,P=camera(stack,sin(clock*.5)*.24),k=c.height/430
+g.clearRect(0,0,c.width,c.height)
+let colors=light?['#005cc4','#007967','#4a49ce','#8529b8']:['#438fff','#37f1dd','#8f87ff','#d58eff']
+for(let x of [-.44,.44])for(let z of [-.44,.44]){
+line(g,[P(x,.68,z),P(x,-.68,z)],colors[1]+'77',1.6*k)
+let q=P(x,.68-1.36*((clock*.35+x+z+2)%1),z);g.fillStyle=colors[1];g.fillRect(q[0]-2*k,q[1]-2*k,4*k,4*k)}
+for(let j=0;j<4;j++){
+let i=cos(stack.pitch)>0?j:3-j,y=.64-.42*i,clr=colors[i],hot=i===level
+function tile(x,z,w,l,h,dy,solid){
+let shape=[[x-w,z-l],[x+w,z-l],[x+w,z+l],[x-w,z+l]].map(([a,b])=>P(a,dy,b)),top=[[x-w,z-l],[x+w,z-l],[x+w,z+l],[x-w,z+l]].map(([a,b])=>P(a,dy-h,b))
+function face(poly,fill){line(g,[...poly,poly[0]],clr+(hot?'ef':'85'),k*(hot?1.5:.85));g.fillStyle=fill;g.fill()}
+for(let n=0;n<4;n++){let a=(n+1)%4;face([shape[n],shape[a],top[a],top[n]],clr+(solid?'66':'20'))}
+face(top,clr+(solid?'cf':hot?'55':'20'))
+}
+g.shadowBlur=hot?14*k:0;g.shadowColor=clr;tile(0,0,.61,.61,.09,y,false);g.shadowBlur=0;g.shadowBlur=0
+for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)tile(a*.31,b*.31,.115,.115,i===3?.12+.08*a+.04*b:.032,y-.095,true)
+}
+const packet=window.packet
+if(packet){
+const frac=Math.min(1,(performance.now()-packet.at)/1120)
+for(let i=0;i<12;i++){
+let t=stopped?1:Math.min(1,frac*1.38-i*.033)
+let [x,y]=P((i%4-1.5)*.31,.5-.42*(packet.i+Math.min(1,3-packet.i)*t),(Math.floor(i/4)-1)*.29)
+g.fillStyle=colors[packet.i];g.shadowColor=g.fillStyle;g.shadowBlur=18*k;g.fillRect(x-4*k,y-4*k,8*k,8*k)
+}
+g.shadowBlur=0
+}
+}
+let lastPaint=-100
+function frame(t){
+if((dirty||!stopped||transition<1)&&t-lastPaint>32&&(orb.on||stack.on||!document.querySelector("#guide").hidden||window.roomOn)&&!d.open){
+let dt=Math.min(.05,(t-lastPaint)/1000);lastPaint=t
+if(!stopped&&!orb.drag&&!stack.drag)clock+=dt
+transition=Math.min(1,transition+dt*1.45)
+let light=document.body.classList.contains('light')
+if(orb.on)form===3?drawAhmed(light):drawHero(light);if(stack.on)drawStack(light);dirty=false}
+requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
