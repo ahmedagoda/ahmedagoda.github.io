@@ -3,11 +3,11 @@ const by=id=>document.getElementById(id),curtain=by('curtain'),canvas=curtain.qu
 let launched=false,welcomed=false,pending=false
 const greeting=L("Welcome to Ahmed's portfolio!",'أهلًا بك في معرض أعمال أحمد!')
 const toast=document.createElement('div');toast.id='voiceToast';toast.setAttribute('role','status');toast.hidden=true;document.body.append(toast)
-const welcomeAudio=new Audio('welcome.mp3');welcomeAudio.preload='auto'
+const welcomeAudio=new Audio('welcome13.mp3');welcomeAudio.preload='auto'
 function welcome(){
 if(welcomed||pending||!launched||document.hidden)return
-pending=true
-welcomeAudio.play().then(()=>{welcomed=true;pending=false;window.aaTalking=true;greet()}).catch(()=>{pending=false})
+pending=true;welcomeAudio.muted=false;welcomeAudio.volume=1
+welcomeAudio.play().then(()=>{welcomed=true;pending=false;window.aaTalking=true;greet();toast.textContent=greeting;toast.hidden=false;setTimeout(()=>toast.hidden=true,2700)}).catch(()=>{pending=false})
 }
 welcomeAudio.addEventListener('ended',()=>window.aaTalking=false)
 welcomeAudio.addEventListener('pause',()=>window.aaTalking=false)
@@ -16,11 +16,11 @@ function enter(){
 if(launched)return
 launched=true;document.documentElement.classList.remove('screening');curtain.remove()
 localStorage.aaFilm1='1';greet()
-toast.textContent=greeting;toast.hidden=false;setTimeout(()=>toast.hidden=true,2600)
 welcome()
 }
 document.addEventListener('visibilitychange',welcome)
-for(let name of ['click','keydown','touchend'])document.addEventListener(name,()=>{if(!welcomed&&launched){welcome()}},{capture:true,passive:true})
+for(const b of [by('orb'),document.querySelector('.hello')])b.addEventListener('click',()=>{if(welcomed&&welcomeAudio.paused){welcomed=false;welcomeAudio.currentTime=0;welcome()}})
+for(let name of ['pointerup','click','keydown','touchend'])document.addEventListener(name,()=>{if(!welcomed){if(!launched)enter();else welcome()}},{capture:true,passive:true})
 if(document.documentElement.classList.contains('screening')){
 curtain.querySelector('button').textContent=L('Skip ↗','تخطي ↖');curtain.querySelector('button').onclick=enter
 const esc=ev=>{if(ev.key==='Escape')enter()};document.addEventListener('keydown',esc,{once:true})
