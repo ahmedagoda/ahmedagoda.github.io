@@ -1,16 +1,1 @@
-importScripts('sql-wasm.js')
-const engine=initSqlJs({locateFile:()=> 'sql-wasm.wasm'})
-onmessage=async({data:q})=>{
- let db
- try{
- const SQL=await engine
- db=new SQL.Database()
- db.run('CREATE TABLE orders(id INTEGER, country TEXT, product TEXT, month TEXT, sales REAL, units INTEGER)')
- for(let i=0;i<144;i++)db.run('INSERT INTO orders VALUES(?,?,?,?,?,?)',[i+1,['Egypt','Jordan','UAE','Kenya','Morocco','Ghana'][i%6],['Monitor','Mouse','Laptop','Keyboard'][Math.floor(i/6)%4],'2025-'+String(Math.floor(i/12)+1).padStart(2,'0'),100+(i*71+i*i*17)%2300,1+(i*17)%11])
- db.run('PRAGMA query_only=ON')
- if(!/^\s*(select|with)\b/i.test(q))throw Error('Start with SELECT or WITH')
- const stmt=db.prepare(q),columns=stmt.getColumnNames(),rows=[]
- while(rows.length<201&&stmt.step())rows.push(stmt.get().map(x=>x instanceof Uint8Array?'BLOB':typeof x==='string'?x.slice(0,350):x))
- postMessage({columns,rows})
- }catch(e){postMessage({error:e.message})}finally{db?.close()}
-}
+importScripts("sql-wasm.js");const engine=initSqlJs({locateFile:()=>"sql-wasm.wasm"});onmessage=async({data:t})=>{let e;try{e=new(await engine).Database,e.run("CREATE TABLE orders(id INTEGER, country TEXT, product TEXT, month TEXT, sales REAL, units INTEGER)");for(let t=0;t<144;t++)e.run("INSERT INTO orders VALUES(?,?,?,?,?,?)",[t+1,["Egypt","Jordan","UAE","Kenya","Morocco","Ghana"][t%6],["Monitor","Mouse","Laptop","Keyboard"][Math.floor(t/6)%4],"2025-"+String(Math.floor(t/12)+1).padStart(2,"0"),100+(71*t+t*t*17)%2300,1+17*t%11]);if(e.run("PRAGMA query_only=ON"),!/^\s*(select|with)\b/i.test(t))throw Error("Start with SELECT or WITH");const s=e.prepare(t),o=s.getColumnNames(),r=[];for(;r.length<201&&s.step();)r.push(s.get().map(t=>t instanceof Uint8Array?"BLOB":"string"==typeof t?t.slice(0,350):t));postMessage({columns:o,rows:r})}catch(t){postMessage({error:t.message})}finally{e?.close()}};
