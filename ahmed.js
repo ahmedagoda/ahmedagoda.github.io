@@ -45,10 +45,11 @@ function drawAhmed(light,actor=orb){
   }])
  }
  for(let side of [-1,1]){
+  const leg=([x,y,z])=>[x,y-(actor.action==='type'?Math.max(0,y-6)*.36:0),z+(actor.step||0)*side*(y-6)*.48+(actor.action==='type'?2:0)]
   block(side*2.09,8.63,0,4.1,6.1,4.42,jean,r=>{
    r(.22,.7,.21,4.5,'#747680');r(3.65,.6,.18,4.6,'#95979e');r(.46,4.25,1.85,.24,'#777982');r(0,5.43,4.1,.4,'#676973')
-  })
-  block(side*2.09,11.88,.53,4.13,1.45,5.6,shoe,r=>{r(0,1.01,4.13,.13,'#ced4dc');r(1,0,2,.14,'#dce2ec')},undefined,1)
+  },leg)
+  block(side*2.09,11.88,.53,4.13,1.45,5.6,shoe,r=>{r(0,1.01,4.13,.13,'#ced4dc');r(1,0,2,.14,'#dce2ec')},leg,1)
  }
  block(0,2.55,0,8.8,8.65,5.15,tee,r=>{
   r(0,8.07,8.8,.32,'#13151c');r(.27,5.55,.24,2.4,'#272933');r(8.23,4.89,.25,3,'#14161b')
@@ -93,6 +94,7 @@ function drawAhmed(light,actor=orb){
  const tilt=(mood===2?-.18:0)+.065*sin(clock*1.8)+.035
  const head=([x,y,z])=>[x*cos(tilt)-(y+6)*sin(tilt),-6+x*sin(tilt)+(y+6)*cos(tilt)+bob,z]
  block(0,-6.1,0,12,10,9.2,skin,face,head,1.4)
+ if(actor.playing)block(0,-8,-4.41,12.16,7.6,1.18,dark,null,head,1.8)
  block(0,-11,0,12.45,2.55,9.65,dark,null,head,2)
  for(let i=0;i<6;i++){
   const rise=[.4,1,1.54,1.77,1.2,.37][i]
@@ -106,9 +108,15 @@ function drawAhmed(light,actor=orb){
  }
  let wave=t<3.5?Math.min(1,t*2.4,(3.5-t)*2.4):0
  for(let s of [-1,1]){
-  const lift=s===1?(reduced.matches?1:wave):0
+  const lift=actor.playing?(s===1&&actor.action==='wave'?1:0):s===1?(reduced.matches?1:wave):0
   const a=.12+.035*sin(clock*2)+1.71*lift,b=a+lift*(.86+.39*sin(t*8.2))
-  const joint=([x,y,z])=>[s*(5.59+y*sin(a))+x*cos(a),-.08+y*cos(a)-s*x*sin(a),z+.14+.25*y*lift]
+  if(actor.playing&&(['type','phone'].includes(actor.action)||s===1&&['coffee','glasses'].includes(actor.action))){
+   const y=({type:2,coffee:-3,glasses:-6,phone:0})[actor.action]+(actor.action==='type'?actor.motion*s*.56:0),x=s*(actor.action==='glasses'?5.6:2.35)
+   block(s*5.4,.8,1,3,4.1,4.5,tee)
+   for(let i=0;i<=5;i++){let f=i/5;block(s*5.4*(1-f)+x*f,2*(1-f)+y*f,2+4*f,1.86,2.1,1.94,skin,null,undefined,.2)}
+   continue
+  }
+  const joint=([x,y,z])=>[s*(5.59+y*sin(a))+x*cos(a),-.08+y*cos(a)-s*x*sin(a),z+.14+.25*y*lift-(actor.step||0)*s*y*.34]
   const elbow=joint([0,3.05,0])
   const fore=([x,y,z])=>[elbow[0]+s*y*sin(b)+x*cos(b),elbow[1]+y*cos(b)-s*x*sin(b),elbow[2]+z+.21*y*lift]
   block(0,1.13,0,3.18,4.25,4.32,tee,null,joint)

@@ -122,7 +122,18 @@ function drawStack(light){
  }
  g.shadowBlur=hot?14*k:0;g.shadowColor=clr;tile(0,0,.61,.61,.09,y,false);g.shadowBlur=0;g.shadowBlur=0
  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)tile(a*.31,b*.31,.115,.115,i===3?.12+.08*a+.04*b:.032,y-.095,true)
- }}
+ }
+ const packet=window.packet
+ if(packet){
+ const frac=Math.min(1,(performance.now()-packet.at)/1120)
+ for(let i=0;i<12;i++){
+ let t=stopped?1:Math.min(1,frac*1.38-i*.033)
+ let [x,y]=P((i%4-1.5)*.31,.5-.42*(packet.i+Math.min(1,3-packet.i)*t),(Math.floor(i/4)-1)*.29)
+ g.fillStyle=colors[packet.i];g.shadowColor=g.fillStyle;g.shadowBlur=18*k;g.fillRect(x-4*k,y-4*k,8*k,8*k)
+ }
+ g.shadowBlur=0
+ }
+}
 let lastPaint=-100
 function frame(t){
  if((dirty||!stopped||transition<1)&&t-lastPaint>32&&(orb.on||stack.on||!document.querySelector("#guide").hidden||window.roomOn)&&!d.open){
